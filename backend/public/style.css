@@ -24,7 +24,7 @@ body {
 .mono, code { font-family: "DM Mono", ui-monospace, monospace; }
 a { color: var(--green); }
 
-.top {
+.site-head {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
   max-width: 1180px; margin: 0 auto; padding: 22px 20px 10px;
 }
