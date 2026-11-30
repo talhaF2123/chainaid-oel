@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChainAid | Donations on Sepolia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">CA</span>
+    <div>
+      <h1>ChainAid</h1>
+      <small>Open donations on Ethereum Sepolia</small>
+    </div>
+  </div>
+  <div class="wallet">
+    <span class="pill" id="netPill"><i class="dot" id="netDot"></i><span id="netName">No wallet</span></span>
+    <span class="pill mono" id="acctPill">-</span>
+    <button id="btnConnect">Connect MetaMask</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div>
+      <h2>Raise money in the open.</h2>
+      <p>Every campaign lives in a smart contract. Donations go straight into it, the owner can only withdraw once the goal is met, and if the deadline passes without reaching the goal each donor can pull their own ETH back.</p>
+      <p class="meta">Contract <a id="contractLink" target="_blank" rel="noopener">loading...</a> &middot; backend synced to block <span id="syncBlock">-</span></p>
+    </div>
+    <div class="numbers">
+      <div><b id="sRaised">0</b><span>ETH donated</span></div>
+      <div><b id="sCampaigns">0</b><span>campaigns</span></div>
+      <div><b id="sDonors">0</b><span>donors</span></div>
+      <div><b id="sBalance">0</b><span>ETH held now</span></div>
+    </div>
+  </section>
+
+  <div class="status" id="status">Connect your wallet to donate or start a campaign. You can browse without it.</div>
+
+  <div class="layout">
+    <section>
+      <div class="bar">
+        <h3>Campaigns</h3>
+        <div class="tabs" id="filters">
+          <button data-f="all" class="on">All</button>
+          <button data-f="active">Active</button>
+          <button data-f="funded">Funded</button>
+          <button data-f="failed">Ended</button>
+          <button data-f="mine">Mine</button>
+        </div>
+      </div>
+      <div id="campaigns" class="cards"><p class="empty">Loading campaigns...</p></div>
+    </section>
+
+    <aside>
+      <div class="box">
+        <h3>Start a campaign</h3>
+        <form id="createForm">
+          <label>Title<input name="title" maxlength="60" required placeholder="e.g. Winter jackets for kids"></label>
+          <label>Description<textarea name="desc" rows="3" maxlength="300" placeholder="What is the money for?"></textarea></label>
+          <div class="two">
+            <label>Goal (ETH)<input name="goal" type="number" step="0.001" min="0.001" required placeholder="0.05"></label>
+            <label>Runs for
+              <select name="mins">
+                <option value="5">5 minutes (demo)</option>
+                <option value="60">1 hour</option>
+                <option value="1440">1 day</option>
+                <option value="10080" selected>7 days</option>
+                <option value="43200">30 days</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" id="btnCreate" disabled>Create campaign</button>
+        </form>
+      </div>
+
+      <div class="box">
+        <h3>Live donations</h3>
+        <ul id="feed" class="feed"><li class="empty">Nothing yet.</li></ul>
+      </div>
+
+      <div class="box">
+        <h3>Top donors</h3>
+        <ol id="top" class="top"><li class="empty">Nothing yet.</li></ol>
+      </div>
+
+      <div class="box" id="myBox" hidden>
+        <h3>My activity</h3>
+        <ul id="mine" class="feed"></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>CS-431L Blockchain Security &middot; Open Ended Lab &middot; Solidity + Express + ethers.js v6 &middot; test ETH only</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
