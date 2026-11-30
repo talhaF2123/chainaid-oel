@@ -1,0 +1,9 @@
+node_modules/
+.env
+backend/data/
+*.log
+*.err
+screenshots/
+tools/remix_url.txt
+contracts/.deps/
+contracts/.states/

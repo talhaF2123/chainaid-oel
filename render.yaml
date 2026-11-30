@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: chainaid
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: RPC_URL
+        value: https://ethereum-sepolia-rpc.publicnode.com
+      - key: CONTRACT_ADDRESS
+        value: "0xef68c10BDD9773C3Ce329221711217D4773Ba8A4"
+      - key: DEPLOY_BLOCK
+        value: "12242122"
+      - key: CHAIN_ID
+        value: "11155111"
